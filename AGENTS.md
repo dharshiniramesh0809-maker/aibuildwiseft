@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sign-in is a demo only: the email lives in sessionStorage under `buildwise.*` keys; no backend auth. Why: the owner asked for a no-database demonstration login.
+- Prices and estimator rates are configuration in `src/lib/materials.ts` and `src/lib/estimator.ts`, always labelled as sample values in the UI; never present them as live market prices. Why: no verified price source is connected.
+- AI calls go through `@lovable.dev/ai-gateway` on the server only (`src/routes/api/chat.ts`, `src/lib/ai.functions.ts`). Why: keeps the key out of the browser.
